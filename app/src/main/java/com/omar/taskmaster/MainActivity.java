@@ -1,9 +1,8 @@
 package com.omar.taskmaster;
 
 import android.content.Intent;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -13,14 +12,40 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Button startButton = findViewById(R.id.btn_start);
-        startButton.setOnClickListener(new View.OnClickListener() {
+        try {
+            //creamos la bd
+            SQLiteDatabase db = openOrCreateDatabase("TaskMasterDB", MODE_PRIVATE, null);
+
+            String sql = "CREATE TABLE IF NOT EXISTS TASKS (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "name VARCHAR, " +
+                    "description VARCHAR, " +
+                    "isCompleted INTEGER)";
+
+            db.execSQL(sql);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        Thread splashThread = new Thread() {
             @Override
-            public void onClick(View v) {
-                // Navega a la lista de tareas
-                Intent intent = new Intent(MainActivity.this, TaskListActivity.class);
-                startActivity(intent);
+            public void run() {
+                try {
+                    //el wait de 5s
+                    sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                } finally {
+                    //redirigir a listaractivity
+                    Intent intent = new Intent(MainActivity.this, ListarActivity.class);
+                    startActivity(intent);
+
+                    finish();
+                }
             }
-        });
+        };
+
+        splashThread.start();
     }
 }

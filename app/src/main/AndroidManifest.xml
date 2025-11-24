@@ -12,10 +12,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TaskMaster">
         <activity
-            android:name=".TaskListActivity"
+            android:name=".EditarActivity"
             android:exported="false" />
         <activity
-            android:name=".TaskFormActivity"
+            android:name=".VerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AgregarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ListarActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
